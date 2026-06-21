@@ -1,0 +1,50 @@
+@tailwind components;
+
+@layer components {
+	.sidebar-layout {
+		@apply grid min-h-screen;
+		grid-template-columns: 280px 1fr;
+	}
+	
+  /* Typography Components */
+  .navbar-logo {
+    font-family: var(--font-family-inter);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-navbar-logo);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .navbar-subtitle {
+    font-family: var(--font-family-inter);
+    font-weight: var(--font-weight-normal);
+    font-size: var(--text-navbar-subtitle);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    font-family: var(--font-family-inter);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-nav-link);
+    line-height: var(--line-height-normal);
+  }
+
+  .nav-item {
+    @apply flex items-center transition-colors duration-200;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .nav-item:hover {
+    background-color: var(--color-gray-50);
+    color: var(--color-primary);
+  }
+
+  .nav-item.active {
+    background-color: var(--color-secondary-light);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+}

@@ -1,0 +1,103 @@
+/* Reference List Page Styles */
+.reference-list-page {
+  padding: 1.5rem;
+}
+
+.reference-list-container {
+  max-width: 75rem;
+  margin: 2.5rem auto 0;
+}
+
+.reference-list-header {
+  margin-bottom: 2rem;
+}
+
+.reference-list-header h1 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-dark);
+}
+
+.reference-list-description {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--color-gray-600);
+  max-width: 48rem;
+}
+
+.reference-list-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Category Content */
+.reference-category-content {
+  padding: 0.5rem 0;
+}
+
+.reference-category-description {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--color-gray-600);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* Reference List */
+.reference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reference-item {
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.reference-item::before {
+  content: '•';
+  position: absolute;
+  left: 0.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.reference-citation {
+  font-size: 0.875rem;
+  line-height: 1.625rem;
+  color: var(--color-dark);
+  margin: 0;
+}
+
+.reference-count {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-gray-200);
+  font-size: 0.8125rem;
+  color: var(--color-gray-500);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reference-list-page {
+    padding: 1rem;
+  }
+
+  .reference-list-container {
+    margin-top: 1.5rem;
+  }
+
+  .reference-list-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .reference-citation {
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+  }
+}

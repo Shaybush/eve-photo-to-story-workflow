@@ -1,0 +1,12 @@
+{
+	"extends": "@eve-voice-agent/typescript-config/base.json",
+	"compilerOptions": {
+		"outDir": "dist",
+		"rootDir": ".",
+		"jsx": "react-jsx",
+		"moduleResolution": "bundler",
+		"module": "ESNext"
+	},
+	"include": ["**/*.ts", "**/*.tsx"],
+	"exclude": ["node_modules"]
+}

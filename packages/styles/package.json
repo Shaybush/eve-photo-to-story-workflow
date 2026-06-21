@@ -1,0 +1,33 @@
+{
+	"name": "@eve-voice-agent/styles",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Shared CSS styles for Benchmark Client Turbo",
+	"exports": {
+		".": "./index.css",
+		"./core/*": "./core/*.css",
+		"./common/*": "./common/*.css",
+		"./components/*": "./components/*.css",
+		"./tailwind.config": "./tailwind.config.ts",
+		"./postcss.config": "./postcss.config.mjs"
+	},
+	"files": [
+		"*.css",
+		"*.ts",
+		"*.mjs",
+		"core/**/*.css",
+		"common/**/*.css",
+		"components/**/*.css"
+	],
+	"dependencies": {
+		"tailwindcss": "^3.4.17",
+		"postcss": "^8.4.49",
+		"autoprefixer": "^10.4.20",
+		"tailwind-merge": "^3.4.0",
+		"tailwindcss-animate": "^1.0.7"
+	},
+	"devDependencies": {
+		"@eve-voice-agent/typescript-config": "workspace:*"
+	}
+}

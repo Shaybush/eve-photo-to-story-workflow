@@ -1,0 +1,66 @@
+/* Page Loader - Full viewport centered loader with animated logo */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--color-background, #ffffff);
+  z-index: 9999;
+}
+
+.page-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.page-loader__logo {
+  animation: page-loader-pulse 1.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.page-loader__text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary, #6b7280);
+  text-align: center;
+  animation: page-loader-fade 1.5s ease-in-out infinite;
+}
+
+/* Animation: Pulse effect (opacity 0.4 → 1 → 0.4) */
+@keyframes page-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Animation: Fade effect for text */
+@keyframes page-loader-fade {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__logo,
+  .page-loader__text {
+    animation: none;
+    opacity: 1;
+  }
+}

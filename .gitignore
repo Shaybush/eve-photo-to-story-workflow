@@ -1,0 +1,51 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# macOS
+.DS_Store
+
+# dependencies
+.pnpm-store/
+/old-website
+# next.js
+/.next/
+/.turbo/
+/out/
+/.idea/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+
+# env files
+.env*
+!.env.example
+
+# eve (generated)
+.eve/
+.output/
+.workflow-data/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+*storybook.log
+storybook-static
+
+# ignore all .turbo files in apps and packages
+**/apps/**/.turbo/
+**/packages/**/.turbo/
+**/node_modules/
+node_modules/
+
+# ignore all .next files in apps and packages
+**/apps/**/.next/
+**/packages/**/.next/

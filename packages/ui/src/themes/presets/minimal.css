@@ -1,0 +1,128 @@
+/**
+ * Minimal Theme Preset
+ *
+ * A stripped-down, neutral theme with tighter spacing and subtler effects.
+ * Uses true grays (zinc scale), system fonts, smaller radii, and subtle shadows.
+ * Perfect for clean, minimalist interfaces that prioritize content over chrome.
+ *
+ * Usage:
+ *   @import '@twosteps/ui/themes/presets/minimal.css';
+ */
+
+:root {
+  /* ─── Colors: Primary ─────────────────────────────────────────────────── */
+  --color-primary: #334155;
+  --color-primary-foreground: #ffffff;
+  --color-primary-hover: #475569;
+  --color-primary-light: #64748b;
+  --color-primary-dark: #1e293b;
+
+  /* ─── Colors: Secondary ───────────────────────────────────────────────── */
+  --color-secondary: #e2e8f0;
+  --color-secondary-hover: #cbd5e1;
+  --color-secondary-light: #f1f5f9;
+  --color-secondary-dark: #94a3b8;
+
+  /* ─── Colors: Base ────────────────────────────────────────────────────── */
+  --color-white: #ffffff;
+  --color-dark: #18181b;
+
+  /* ─── Colors: Status ──────────────────────────────────────────────────── */
+  --color-success: #10b981;
+  --color-success-light: #d1fae5;
+  --color-success-dark: #047857;
+
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-warning-dark: #d97706;
+
+  --color-danger: #ef4444;
+  --color-danger-light: #fee2e2;
+  --color-danger-dark: #dc2626;
+
+  --color-info: #3b82f6;
+  --color-info-light: #dbeafe;
+  --color-info-dark: #2563eb;
+
+  /* ─── Colors: Gray Scale ──────────────────────────────────────────────── */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+  --color-gray-950: #09090b;
+
+  /* ─── Colors: Semantic ────────────────────────────────────────────────── */
+  --background: var(--color-gray-50);
+  --surface: var(--color-white);
+  --border: var(--color-gray-200);
+  --border-light: var(--color-gray-100);
+  --text-primary: var(--color-dark);
+  --text-secondary: var(--color-gray-500);
+  --text-muted: var(--color-gray-400);
+  --text-light: var(--color-white);
+
+  /* ─── Colors: Sidebar ─────────────────────────────────────────────────── */
+  --sidebar-bg: var(--color-white);
+  --sidebar-hover: var(--color-gray-50);
+  --sidebar-border: var(--border);
+  --sidebar-text: var(--text-primary);
+  --sidebar-text-muted: var(--text-secondary);
+
+  /* ─── Shadows ─────────────────────────────────────────────────────────── */
+  --shadow-navbar: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-button-hover: 0 2px 4px -1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 2px 4px -1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 6px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 8px 12px -4px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --shadow-focus-ring: 0 0 0 3px rgba(51, 65, 85, 0.15);
+
+  /* ─── Overlays & Rings ─────────────────────────────────────────────────── */
+  --overlay-backdrop: rgba(24, 24, 27, 0.7);
+  --overlay-light: rgba(255, 255, 255, 0.8);
+  --ring-primary: rgba(51, 65, 85, 0.1);
+  --ring-danger: rgba(239, 68, 68, 0.1);
+
+  /* ─── Spacing ─────────────────────────────────────────────────────────── */
+  --spacing-xs: 0.125rem;
+  --spacing-sm: 0.375rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 1.75rem;
+  --spacing-2xl: 2.5rem;
+
+  /* ─── Typography ──────────────────────────────────────────────────────── */
+  --font-family-inter: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --text-navbar-logo: 1.5rem;
+  --text-navbar-subtitle: 0.75rem;
+  --text-nav-link: 0.9375rem;
+  --text-button: 0.9375rem;
+  --text-hero-title: 3rem;
+  --text-hero-subtitle: 1.25rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-wide: 0.1em;
+
+  /* ─── Border Radius ───────────────────────────────────────────────────── */
+  --radius-button: 0.375rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 9999px;
+}

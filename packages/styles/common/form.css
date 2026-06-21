@@ -1,0 +1,77 @@
+@tailwind components;
+
+@layer components {
+  /* Form Components */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    width: 100%;
+  }
+
+  /* Base styles for form controls (input, select, textarea) */
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 0.625rem var(--spacing-md);
+    font-size: var(--text-button);
+    font-family: var(--font-family-inter);
+    color: var(--text-primary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .form-input::placeholder,
+  .form-select::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-input:hover:not(:disabled),
+  .form-select:hover:not(:disabled) {
+    border-color: var(--color-gray-300);
+  }
+
+  .form-input:focus,
+  .form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--ring-primary);
+  }
+
+  .form-input:disabled,
+  .form-select:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .form-input.error,
+  .form-input.has-error,
+  .form-select.error,
+  .form-select.has-error {
+    border-color: var(--color-danger);
+  }
+
+  .form-input.error:focus,
+  .form-input.has-error:focus,
+  .form-select.error:focus,
+  .form-select.has-error:focus {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px var(--ring-danger);
+  }
+
+  /* Select-specific styles */
+  .form-select {
+    cursor: pointer;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+  }
+}

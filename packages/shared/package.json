@@ -1,0 +1,47 @@
+{
+	"name": "@eve-voice-agent/shared",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"exports": {
+		"./types/*": "./types/*.ts",
+		"./hooks/*": "./hooks/*.ts",
+		"./utils/*": "./utils/*.ts",
+		"./configs/*": "./configs/*",
+		"./lib/*": "./lib/*",
+		"./context": "./context/index.ts",
+		"./context/*": "./context/*.tsx",
+		"./store": "./store/index.ts",
+		"./store/*": "./store/*"
+	},
+	"dependencies": {
+		"@casl/ability": "^6.7.3",
+		"@casl/react": "^5.0.0",
+		"@reduxjs/toolkit": "^2.8.2",
+		"@tanstack/react-query": "^5.85.0",
+		"@eve-voice-agent/ui": "workspace:*",
+		"axios": "^1.13.1",
+		"clsx": "^2.1.1",
+		"react-redux": "^9.2.0",
+		"redux-persist": "^6.0.0",
+		"tailwind-merge": "^3.4.0"
+	},
+	"peerDependencies": {
+		"lucide-react": "*",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"react-hook-form": "*",
+		"zod": "*"
+	},
+	"devDependencies": {
+		"@eve-voice-agent/eslint-config": "workspace:*",
+		"@eve-voice-agent/typescript-config": "workspace:*",
+		"@types/react": "^19.2.2",
+		"@types/react-dom": "^19.2.3",
+		"next": "^16.1.6",
+		"typescript": "^5.9.2"
+	}
+}

@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* CORE */
+@import "./core/variables.css";
+@import "./core/base.css";
+
+/* COMMON */
+@import "./common/animations.css";
+@import "./common/buttons.css";
+@import "./common/card.css";
+@import "./common/form.css";
+@import "./common/form-wizard.css";
+@import "./common/layout.css";
+@import "./common/utilities.css";
+
+/* COMPONENTS */
+@import "./components/slider.css";
+@import "./components/tooltip.css";
+@import "./components/table.css";
+@import "./components/modal.css";
+@import "./components/tabs.css";
+@import "./components/date-picker.css";
+@import "./components/accordion.css";
+@import "./components/select.css";
+@import "./components/loader.css";
+@import "./components/spinner-loader.css";
+@import "./components/inline-edit.css";
+@import "./components/audio-player.css";
+@import "./components/page-loader.css";
+
+/* PAGES */
+@import "./pages/reference-list.css";

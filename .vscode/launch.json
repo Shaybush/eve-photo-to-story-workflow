@@ -1,0 +1,82 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ---------------
+    // Debug Flask App:
+    // ---------------
+    {
+      "name": "Debug Flask App (uv)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/app.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/server",
+      "env": {
+        "FLASK_ENV": "development",
+        "FLASK_DEBUG": "1",
+        "FLASK_APP": "app.py",
+        "PYTHONPATH": "${workspaceFolder}/server"
+      },
+      "args": [],
+      "justMyCode": false,
+      "python": "${workspaceFolder}/server/.venv/bin/python",
+      "autoReload": {
+        "enable": true
+      }
+    },
+    {
+      "name": "Debug Flask App (uv + fish - Internal Console)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/app.py",
+      "console": "internalConsole",
+      "cwd": "${workspaceFolder}/server",
+      "env": {
+        "FLASK_ENV": "development",
+        "FLASK_DEBUG": "1",
+        "FLASK_APP": "app.py",
+        "PYTHONPATH": "${workspaceFolder}/server"
+      },
+      "args": [],
+      "justMyCode": false,
+      "python": "${workspaceFolder}/server/.venv/bin/python3",
+      "autoReload": {
+        "enable": true
+      }
+    },
+    {
+      "name": "Debug Flask App (uv + fish - External Terminal)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/app.py",
+      "console": "externalTerminal",
+      "cwd": "${workspaceFolder}/server",
+      "env": {
+        "FLASK_ENV": "development",
+        "FLASK_DEBUG": "1",
+        "FLASK_APP": "app.py",
+        "PYTHONPATH": "${workspaceFolder}/server"
+      },
+      "args": [],
+      "justMyCode": false,
+      "python": "${workspaceFolder}/server/.venv/bin/python3",
+      "autoReload": {
+        "enable": true
+      }
+    },
+    // ---------------
+    // Debug Next.js:
+    // ---------------
+    {
+      "type": "chrome",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/client",
+      "name": "Debug Next.js",
+      "url": "http://localhost:3000",
+      "smartStep": true,
+      "outputCapture": "std", // This is to be able to also capture logger outputs
+      "sourceMaps": true,
+      "env": { "ENV_FILE": "${workspaceFolder}/envs/.env.development", "NODE_ENV": "development" }
+    }
+  ]
+}

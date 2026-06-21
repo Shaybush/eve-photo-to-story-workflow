@@ -1,0 +1,32 @@
+%% Photo-to-Story Generator — how the agents work together
+%% Read top to bottom. Colors: blue = Claude, amber = Gemini, grey = app, purple = decision.
+flowchart TD
+    A["1. Parent uploads a photo<br/>+ optional: kid's name, age, lesson to teach"]:::ui
+    B["2. Describe the photo<br/>Claude looks and writes the scene:<br/>'big grin, red shirt, toy dinosaur, backyard'<br/>— describes the scene, never who the child is"]:::claude
+    C["3. Plan the story<br/>Claude turns the scene into a premise<br/>+ page-by-page outline"]:::claude
+    D["4a. Write the words<br/>Claude drafts the story"]:::claude
+    E["4b. Draw the picture<br/>Gemini makes the illustration"]:::gemini
+    F["5. Safety + quality check<br/>Claude asks: age-appropriate? right tone?<br/>names and details consistent?"]:::claude
+    G{"All good?"}:::dec
+    H["6. Put it together<br/>title + words + picture"]:::ui
+    I["7. Show the finished<br/>illustrated story page"]:::ui
+
+    A --> B --> C
+    C -->|"do these two at the same time"| D
+    C --> E
+    D --> F
+    E --> F
+    F --> G
+    G -->|"problems found → rewrite, up to 2 tries"| D
+    G -->|"yes"| H --> I
+
+    P["🔒 Privacy: the photo is used once to describe<br/>the scene, then dropped — never saved"]:::note
+    P -.-> B
+    M["🧠 Shared memory: every step reads + updates one<br/>shared 'story so far' record<br/>(scene, outline, words, picture)"]:::note
+    M -.-> C
+
+    classDef ui fill:#f3f4f6,stroke:#9ca3af,color:#111
+    classDef claude fill:#dbeafe,stroke:#3b82f6,color:#111
+    classDef gemini fill:#fef3c7,stroke:#f59e0b,color:#111
+    classDef dec fill:#ede9fe,stroke:#8b5cf6,color:#111
+    classDef note fill:#dcfce7,stroke:#22c55e,color:#111

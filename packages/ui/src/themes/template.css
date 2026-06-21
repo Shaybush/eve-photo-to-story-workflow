@@ -1,0 +1,228 @@
+/**
+ * Custom Theme Template
+ * 
+ * Copy this file and fill in your values to create a custom theme.
+ * All variables are required for a complete theme.
+ * 
+ * Usage:
+ *   1. Copy this file to a new location (e.g., './my-theme.css')
+ *   2. Fill in all the empty values with your theme colors and values
+ *   3. Import it in your application: @import './my-theme.css';
+ *   4. Optionally, change ':root' to '[data-theme="your-name"]' for scoped theming
+ * 
+ * Example values from the default theme are shown in comments for reference.
+ */
+
+:root {
+  /* ─── Colors: Primary ─────────────────────────────────────────────────── */
+  /* Main brand color used for primary actions, links, and emphasis */
+  --color-primary: ;              /* e.g., #083763 */
+  
+  /* Text color that contrasts with primary background */
+  --color-primary-foreground: ;   /* e.g., #FFFFFF */
+  
+  /* Hover state for primary interactive elements */
+  --color-primary-hover: ;        /* e.g., #0a4578 */
+  
+  /* Lighter variant of primary color */
+  --color-primary-light: ;        /* e.g., #1a5a8a */
+  
+  /* Darker variant of primary color */
+  --color-primary-dark: ;         /* e.g., #062d52 */
+
+  /* ─── Colors: Secondary ───────────────────────────────────────────────── */
+  /* Secondary brand color for accents and complementary elements */
+  --color-secondary: ;            /* e.g., #CFE1F3 */
+  
+  /* Hover state for secondary interactive elements */
+  --color-secondary-hover: ;      /* e.g., #b8d4ed */
+  
+  /* Lighter variant of secondary color */
+  --color-secondary-light: ;      /* e.g., #e3f0f9 */
+  
+  /* Darker variant of secondary color */
+  --color-secondary-dark: ;       /* e.g., #a8c7e0 */
+
+  /* ─── Colors: Base ────────────────────────────────────────────────────── */
+  /* Pure white for backgrounds and contrast */
+  --color-white: ;                /* e.g., #FFFFFF */
+  
+  /* Dark color for text and emphasis */
+  --color-dark: ;                 /* e.g., #262626 */
+
+  /* ─── Colors: Status ──────────────────────────────────────────────────── */
+  /* Success state color (typically green) */
+  --color-success: ;              /* e.g., #10b981 */
+  --color-success-light: ;        /* e.g., #d1fae5 */
+  --color-success-dark: ;         /* e.g., #047857 */
+
+  /* Warning state color (typically yellow/orange) */
+  --color-warning: ;              /* e.g., #f59e0b */
+  --color-warning-light: ;        /* e.g., #fef3c7 */
+  --color-warning-dark: ;         /* e.g., #d97706 */
+
+  /* Danger/error state color (typically red) */
+  --color-danger: ;               /* e.g., #ef4444 */
+  --color-danger-light: ;         /* e.g., #fee2e2 */
+  --color-danger-dark: ;          /* e.g., #dc2626 */
+
+  /* Info state color (typically blue) */
+  --color-info: ;                 /* e.g., #3b82f6 */
+  --color-info-light: ;           /* e.g., #dbeafe */
+  --color-info-dark: ;            /* e.g., #2563eb */
+
+  /* ─── Colors: Gray Scale ──────────────────────────────────────────────── */
+  /* Full gray scale from lightest (50) to darkest (950) */
+  --color-gray-50: ;              /* e.g., #f9fafb */
+  --color-gray-100: ;             /* e.g., #f3f4f6 */
+  --color-gray-200: ;             /* e.g., #e5e7eb */
+  --color-gray-300: ;             /* e.g., #d1d5db */
+  --color-gray-400: ;             /* e.g., #9ca3af */
+  --color-gray-500: ;             /* e.g., #6b7280 */
+  --color-gray-600: ;             /* e.g., #4b5563 */
+  --color-gray-700: ;             /* e.g., #374151 */
+  --color-gray-800: ;             /* e.g., #1f2937 */
+  --color-gray-900: ;             /* e.g., #111827 */
+  --color-gray-950: ;             /* e.g., #030712 */
+
+  /* ─── Colors: Semantic ────────────────────────────────────────────────── */
+  /* Can reference other CSS variables (e.g., var(--color-gray-50)) */
+  /* Main page background color */
+  --background: ;                 /* e.g., var(--color-gray-50) or #f9fafb */
+  
+  /* Card and surface backgrounds */
+  --surface: ;                    /* e.g., var(--color-white) or #FFFFFF */
+  
+  /* Default border color */
+  --border: ;                     /* e.g., var(--color-gray-200) or #e5e7eb */
+  
+  /* Lighter border variant */
+  --border-light: ;               /* e.g., var(--color-gray-100) or #f3f4f6 */
+  
+  /* Primary text color */
+  --text-primary: ;               /* e.g., var(--color-dark) or #262626 */
+  
+  /* Secondary/subdued text color */
+  --text-secondary: ;             /* e.g., var(--color-gray-500) or #6b7280 */
+  
+  /* Muted/placeholder text color */
+  --text-muted: ;                 /* e.g., var(--color-gray-400) or #9ca3af */
+  
+  /* Light text for dark backgrounds */
+  --text-light: ;                 /* e.g., var(--color-white) or #FFFFFF */
+
+  /* ─── Colors: Sidebar ─────────────────────────────────────────────────── */
+  /* Sidebar background color */
+  --sidebar-bg: ;                 /* e.g., var(--color-white) or #FFFFFF */
+  
+  /* Sidebar item hover background */
+  --sidebar-hover: ;              /* e.g., var(--color-gray-50) or #f9fafb */
+  
+  /* Sidebar border color */
+  --sidebar-border: ;             /* e.g., var(--border) or #e5e7eb */
+  
+  /* Sidebar primary text color */
+  --sidebar-text: ;               /* e.g., var(--text-primary) or #262626 */
+  
+  /* Sidebar muted text color */
+  --sidebar-text-muted: ;         /* e.g., var(--text-secondary) or #6b7280 */
+
+  /* ─── Shadows ─────────────────────────────────────────────────────────── */
+  /* Shadow for navigation bar */
+  --shadow-navbar: ;              /* e.g., 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) */
+  
+  /* Shadow for button hover states */
+  --shadow-button-hover: ;        /* e.g., 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) */
+  
+  /* Small shadow */
+  --shadow-sm: ;                  /* e.g., 0 1px 2px 0 rgba(0, 0, 0, 0.05) */
+  
+  /* Medium shadow */
+  --shadow-md: ;                  /* e.g., 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) */
+  
+  /* Large shadow */
+  --shadow-lg: ;                  /* e.g., 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) */
+  
+  /* Extra large shadow */
+  --shadow-xl: ;                  /* e.g., 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) */
+  
+  /* Focus ring shadow for accessibility */
+  --shadow-focus-ring: ;          /* e.g., 0 0 0 4px rgba(8, 55, 99, 0.2) */
+
+  /* ─── Overlays & Rings ─────────────────────────────────────────────────── */
+  /* Modal/dialog backdrop overlay */
+  --overlay-backdrop: ;           /* e.g., rgba(17, 24, 39, 0.75) */
+  
+  /* Light overlay for loading states */
+  --overlay-light: ;              /* e.g., rgba(255, 255, 255, 0.8) */
+  
+  /* Primary focus ring background */
+  --ring-primary: ;               /* e.g., rgba(8, 55, 99, 0.1) */
+  
+  /* Danger/error focus ring background */
+  --ring-danger: ;                /* e.g., rgba(239, 68, 68, 0.1) */
+
+  /* ─── Spacing ─────────────────────────────────────────────────────────── */
+  /* Extra small spacing (typically 4px) */
+  --spacing-xs: ;                 /* e.g., 0.25rem */
+  
+  /* Small spacing (typically 8px) */
+  --spacing-sm: ;                 /* e.g., 0.5rem */
+  
+  /* Medium spacing (typically 16px) */
+  --spacing-md: ;                 /* e.g., 1rem */
+  
+  /* Large spacing (typically 24px) */
+  --spacing-lg: ;                 /* e.g., 1.5rem */
+  
+  /* Extra large spacing (typically 32px) */
+  --spacing-xl: ;                 /* e.g., 2rem */
+  
+  /* 2X large spacing (typically 48px) */
+  --spacing-2xl: ;                /* e.g., 3rem */
+
+  /* ─── Typography ──────────────────────────────────────────────────────── */
+  /* Primary font family with fallbacks */
+  --font-family-inter: ;          /* e.g., 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif */
+
+  /* Font sizes for specific UI elements */
+  --text-navbar-logo: ;           /* e.g., 1.5rem */
+  --text-navbar-subtitle: ;       /* e.g., 0.75rem */
+  --text-nav-link: ;              /* e.g., 0.9375rem */
+  --text-button: ;                /* e.g., 0.9375rem */
+  --text-hero-title: ;            /* e.g., 3rem */
+  --text-hero-subtitle: ;         /* e.g., 1.25rem */
+
+  /* Font weights */
+  --font-weight-normal: ;         /* e.g., 400 */
+  --font-weight-medium: ;         /* e.g., 500 */
+  --font-weight-semibold: ;       /* e.g., 600 */
+  --font-weight-bold: ;           /* e.g., 700 */
+
+  /* Line heights */
+  --line-height-tight: ;          /* e.g., 1.2 */
+  --line-height-normal: ;         /* e.g., 1.5 */
+
+  /* Letter spacing */
+  --letter-spacing-tight: ;       /* e.g., -0.025em */
+  --letter-spacing-wide: ;        /* e.g., 0.1em */
+
+  /* ─── Border Radius ───────────────────────────────────────────────────── */
+  /* Border radius for buttons */
+  --radius-button: ;              /* e.g., 0.5rem */
+  
+  /* Small radius */
+  --radius-sm: ;                  /* e.g., 0.25rem */
+  
+  /* Medium radius */
+  --radius-md: ;                  /* e.g., 0.375rem */
+  
+  /* Large radius */
+  --radius-lg: ;                  /* e.g., 0.5rem */
+  
+  /* Extra large radius */
+  --radius-xl: ;                  /* e.g., 0.75rem */
+  
+  /* Fully rounded (pills, circles) */
+  --radius-full: ;                /* e.g., 9999px */
+}

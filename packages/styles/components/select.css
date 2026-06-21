@@ -1,0 +1,378 @@
+/* Select & Multi-Select Component Styles */
+.select-container,
+.multi-select-container {
+  position: relative;
+  width: 100%;
+}
+
+.select-container .select__control,
+.multi-select-container .multi-select__control {
+  min-height: 2.75rem;
+  max-height: 8rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.select-container .select__control:hover,
+.multi-select-container .multi-select__control:hover {
+  border-color: var(--color-gray-400);
+}
+
+.select-container .select__control--is-focused,
+.multi-select-container .multi-select__control--is-focused {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--ring-primary);
+  outline: none;
+}
+
+.select-container .select__control--is-disabled,
+.multi-select-container .multi-select__control--is-disabled {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.select-container .select__placeholder,
+.multi-select-container .multi-select__placeholder {
+  color: var(--color-gray-500);
+  font-size: 0.875rem;
+}
+
+.select-container .select__input-container,
+.multi-select-container .multi-select__input-container {
+  color: var(--color-dark);
+  font-size: 0.875rem;
+}
+
+.select-container .select__indicator-separator,
+.multi-select-container .multi-select__indicator-separator {
+  background-color: var(--color-gray-300);
+}
+
+.select-container .select__dropdown-indicator,
+.multi-select-container .multi-select__dropdown-indicator {
+  color: var(--color-gray-500);
+  padding: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.select-container .select__dropdown-indicator:hover,
+.multi-select-container .multi-select__dropdown-indicator:hover {
+  color: var(--color-gray-700);
+}
+
+.select-container .select__clear-indicator,
+.multi-select-container .multi-select__clear-indicator {
+  color: var(--color-gray-500);
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.select-container .select__clear-indicator:hover,
+.multi-select-container .multi-select__clear-indicator:hover {
+  color: var(--color-danger);
+}
+
+/* Menu Styles */
+.select-container .select__menu,
+.multi-select-container .multi-select__menu {
+  position: absolute;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  margin-top: 0.25rem;
+  overflow: visible;
+  z-index: 100;
+  width: 100%;
+}
+
+.select-container .select__menu-list,
+.multi-select-container .multi-select__menu-list {
+  padding: 0.25rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Group Styles */
+.select-container .select__group,
+.multi-select-container .multi-select__group {
+  padding: 0;
+}
+
+.select-container .select__group-heading,
+.multi-select-container .multi-select__group-heading {
+  color: var(--color-gray-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.625rem 0.75rem 0.375rem;
+  margin-top: 0.25rem;
+}
+
+.select-container .select__group:first-child .select__group-heading,
+.multi-select-container .multi-select__group:first-child .multi-select__group-heading {
+  margin-top: 0;
+}
+
+/* Loading & No Options */
+.select-container .select__loading-indicator,
+.multi-select-container .multi-select__loading-indicator {
+  color: var(--color-primary);
+}
+
+.select-container .select__menu-notice,
+.multi-select-container .multi-select__menu-notice {
+  color: var(--color-gray-500);
+  padding: 0.625rem 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Error State */
+.select-container.has-error .select__control,
+.multi-select-container.has-error .multi-select__control {
+  border-color: var(--color-danger);
+}
+
+.select-container.has-error .select__control:hover,
+.multi-select-container.has-error .multi-select__control:hover {
+  border-color: var(--color-danger-dark);
+}
+
+.select-container.has-error .select__control--is-focused,
+.multi-select-container.has-error .multi-select__control--is-focused {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px var(--ring-danger);
+}
+
+/* --- Single Select Specific Styles --- */
+.select-container .select__value-container {
+  padding: 0.375rem 0.75rem;
+}
+
+.select-container .select__single-value {
+  color: var(--color-dark);
+  font-size: 0.875rem;
+}
+
+.select-container .select__option {
+  padding: 0.625rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+}
+
+.select-container .select__option--is-focused {
+  background-color: var(--color-gray-100);
+}
+
+.select-container .select__option--is-selected {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.select-container .select__option--is-selected:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.select-container .select__option--is-disabled {
+  color: var(--color-gray-400);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+/* --- Multi-Select Specific Styles --- */
+.multi-select-container .multi-select__value-container {
+  padding: 0.25rem 0.5rem;
+  gap: 0.25rem;
+  max-height: 7.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.multi-select-container .multi-select__placeholder {
+  margin-left: 0.25rem;
+}
+
+.multi-select-container .multi-select__input-container {
+  margin: 0.125rem;
+}
+
+/* Multi-Value (Badge) Styles */
+.multi-select-container .multi-select__multi-value {
+  background-color: var(--color-primary);
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  margin: 0.125rem;
+  min-height: 1.75rem;
+}
+
+.multi-select-container .multi-select__multi-value__label {
+  color: var(--color-primary-foreground);
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.multi-select-container .multi-select__multi-value__remove {
+  color: var(--color-primary-foreground);
+  background-color: transparent;
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0 0.375rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+}
+
+.multi-select-container .multi-select__multi-value__remove:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-primary-foreground);
+}
+
+/* Override react-select's default option styles */
+.multi-select-container .multi-select__option {
+  background-color: transparent !important;
+  cursor: pointer;
+  padding: 0;
+}
+
+.multi-select-container .multi-select__option:hover {
+  background-color: transparent !important;
+}
+
+.multi-select-container .multi-select__option--is-focused {
+  background-color: transparent !important;
+}
+
+.multi-select-container .multi-select__option--is-selected {
+  background-color: transparent !important;
+}
+
+/* Option with Checkbox */
+.multi-select-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+  background-color: transparent;
+}
+
+.multi-select-option:hover {
+  background-color: var(--color-gray-200) !important;
+}
+
+.multi-select-option.is-disabled {
+  color: var(--color-gray-400);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.multi-select-option.is-disabled:hover {
+  background-color: transparent !important;
+  color: var(--color-gray-400);
+}
+
+.multi-select-option-label {
+  flex: 1;
+  color: var(--color-dark);
+}
+
+.multi-select-option.is-disabled .multi-select-option-label {
+  color: var(--color-gray-400);
+}
+
+/* Select All Option */
+.multi-select-select-all {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  margin-bottom: 0.25rem;
+  background-color: var(--color-gray-50);
+  transition: all 0.15s ease;
+}
+
+.multi-select-select-all:hover {
+  background-color: var(--color-gray-200) !important;
+}
+
+/* --- Size Variants --- */
+
+/* Small Size */
+.select-container.select-sm .select__control,
+.multi-select-container.multi-select-sm .multi-select__control {
+  min-height: 2.25rem;
+  max-height: 7rem;
+}
+
+.select-container.select-sm .select__value-container {
+  padding: 0.25rem 0.625rem;
+}
+
+.multi-select-container.multi-select-sm .multi-select__value-container {
+  padding: 0.125rem 0.375rem;
+  max-height: 6.5rem;
+}
+
+.select-container.select-sm .select__placeholder,
+.select-container.select-sm .select__single-value,
+.select-container.select-sm .select__input-container,
+.multi-select-container.multi-select-sm .multi-select__placeholder,
+.multi-select-container.multi-select-sm .multi-select__input-container {
+  font-size: 0.8125rem;
+}
+
+.multi-select-container.multi-select-sm .multi-select__multi-value__label {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.375rem;
+}
+
+/* Large Size */
+.select-container.select-lg .select__control,
+.multi-select-container.multi-select-lg .multi-select__control {
+  min-height: 3rem;
+  max-height: 9rem;
+}
+
+.select-container.select-lg .select__value-container {
+  padding: 0.5rem 1rem;
+}
+
+.multi-select-container.multi-select-lg .multi-select__value-container {
+  padding: 0.375rem 0.75rem;
+  max-height: 8.5rem;
+}
+
+.select-container.select-lg .select__placeholder,
+.select-container.select-lg .select__single-value,
+.select-container.select-lg .select__input-container,
+.multi-select-container.multi-select-lg .multi-select__placeholder,
+.multi-select-container.multi-select-lg .multi-select__input-container {
+  font-size: 1rem;
+}
+
+.multi-select-container.multi-select-lg .multi-select__multi-value__label {
+  font-size: 0.875rem;
+  padding: 0.375rem 0.625rem;
+}

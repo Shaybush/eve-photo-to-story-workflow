@@ -1,0 +1,154 @@
+.medical-loader {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.medical-loader__container {
+  position: relative;
+  width: var(--loader-size, 60px);
+  height: var(--loader-size, 60px);
+}
+
+/* DNA Helix Rotating Rings */
+.medical-loader__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.medical-loader__ring--outer {
+  width: 90%;
+  height: 90%;
+  border-width: 2px;
+  border-top-color: var(--loader-color-light, color-mix(in srgb, var(--color-primary) 30%, transparent));
+  border-right-color: var(--loader-color-light, color-mix(in srgb, var(--color-primary) 30%, transparent));
+  animation: rotate-smooth var(--loader-speed, 2s) linear infinite;
+}
+
+.medical-loader__ring--middle {
+  width: 70%;
+  height: 70%;
+  border-width: 2.5px;
+  border-bottom-color: var(--loader-color-medium, color-mix(in srgb, var(--color-primary) 50%, transparent));
+  border-left-color: var(--loader-color-medium, color-mix(in srgb, var(--color-primary) 50%, transparent));
+  animation: rotate-smooth-reverse calc(var(--loader-speed, 2s) * 1.4) linear infinite;
+}
+
+.medical-loader__ring--inner {
+  width: 50%;
+  height: 50%;
+  border-width: 3px;
+  border-top-color: var(--loader-color, var(--color-primary));
+  border-right-color: var(--loader-color, var(--color-primary));
+  animation: rotate-smooth calc(var(--loader-speed, 2s) * 0.7) linear infinite;
+}
+
+/* Orbiting Particles */
+.medical-loader__particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: var(--loader-color, var(--color-primary));
+  box-shadow: 0 0 calc(var(--loader-size, 60px) * 0.15) var(--loader-color-glow, color-mix(in srgb, var(--color-primary) 60%, transparent));
+  transform: translate(-50%, -50%);
+  animation: orbit-particle var(--loader-speed, 2s) linear infinite;
+}
+
+/* Scanning Arc */
+.medical-loader__scanner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--loader-color, var(--color-primary));
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  animation: scan-rotate calc(var(--loader-speed, 2s) * 1.2) ease-in-out infinite;
+  filter: blur(0.5px);
+}
+
+/* Center Pulse Indicator */
+.medical-loader__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: var(--loader-color, var(--color-primary));
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 calc(var(--loader-size, 60px) * 0.2) var(--loader-color-glow, color-mix(in srgb, var(--color-primary) 60%, transparent)), 0 0
+    calc(var(--loader-size, 60px) * 0.4) var(--loader-color-medium, color-mix(in srgb, var(--color-primary) 50%, transparent)), inset 0 0
+    calc(var(--loader-size, 60px) * 0.1) rgba(255, 255, 255, 0.3);
+  animation: pulse-center calc(var(--loader-speed, 2s) * 0.6) ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes rotate-smooth {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes rotate-smooth-reverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes orbit-particle {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(calc(var(--loader-size, 60px) * 0.35)) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) translateX(calc(var(--loader-size, 60px) * 0.35)) scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateX(calc(var(--loader-size, 60px) * 0.35)) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scan-rotate {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes pulse-center {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.8;
+  }
+}

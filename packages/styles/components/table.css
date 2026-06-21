@@ -1,0 +1,240 @@
+.exercise-table {
+  min-width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.exercise-table-header {
+  background-color: var(--color-primary);
+}
+
+.exercise-table-header-cell {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-primary-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-table-header-cell-actions {
+  padding: 0.75rem 1.5rem;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-primary-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-table-row {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.exercise-table-row:hover {
+  background-color: var(--color-gray-50);
+}
+
+.exercise-table-cell {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.exercise-table-cell-actions {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.exercise-name-cell {
+  padding: 1rem 1.5rem;
+  white-space: nowrap;
+}
+
+.exercise-icon {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color-gray-200);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+
+.exercise-icon-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-600);
+}
+
+.exercise-name-button {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.exercise-name-button:hover {
+  color: var(--color-info);
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-button,
+.action-button-delete {
+  color: var(--color-gray-400);
+  transition: color 0.2s ease-in-out;
+}
+
+.action-button:hover {
+  color: var(--color-info);
+}
+
+.action-button-delete:hover {
+  color: var(--color-danger);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.empty-state-cell {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.empty-state-icon {
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--color-gray-100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.empty-state-description {
+  font-size: 0.875rem;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-gray-50);
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.total-sets-text {
+  color: var(--color-gray-700);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.total-sets-number {
+  font-weight: 700;
+  color: var(--color-warning);
+  font-size: 1.125rem;
+}
+
+.add-exercise-button {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 0.875rem;
+  padding: 0.25rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+
+.add-exercise-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+@media (max-width: 768px) {
+  .exercise-table-header-cell,
+  .exercise-table-cell {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .exercise-table-header-cell-actions,
+  .exercise-table-cell-actions {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .table-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  
+  .add-exercise-button {
+    width: 100%;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .exercise-table-row {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-gray-700);
+  }
+  
+  .exercise-table-row:hover {
+    background-color: var(--color-gray-700);
+  }
+  
+  .exercise-table-cell {
+    color: var(--color-gray-100);
+  }
+  
+  .exercise-name-button {
+    color: var(--color-gray-100);
+  }
+  
+  .exercise-name-button:hover {
+    color: var(--color-info-light);
+  }
+  
+  .table-footer {
+    background-color: var(--color-gray-800);
+  }
+  
+  .total-sets-text {
+    color: var(--color-gray-300);
+  }
+}

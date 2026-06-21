@@ -1,0 +1,50 @@
+***************
+*** 50
+- 				backgroundColor: '#fefefe',
+--- 50 -----
++ 				backgroundColor: 'var(--surface)',
+***************
+*** 60
+- 				border: '1px solid #e5e7eb',
+--- 60 -----
++ 				border: '1px solid var(--border)',
+***************
+*** 69
+- 				color: '#dc2626',
+--- 69 -----
++ 				color: 'var(--color-danger)',
+***************
+*** 78
+- 				color: '#6b7280',
+--- 78 -----
++ 				color: 'var(--text-secondary)',
+***************
+*** 96
+- 					color: '#4b5563',
+--- 96 -----
++ 					color: 'var(--color-gray-600)',
+***************
+*** 105
+- 					backgroundColor: '#f9fafb',
+--- 105 -----
++ 					backgroundColor: 'var(--color-gray-50)',
+***************
+*** 106
+- 					border: '1px solid #e5e7eb',
+--- 106 -----
++ 					border: '1px solid var(--border)',
+***************
+*** 125
+- 					backgroundColor: '#3b82f6',
+--- 125 -----
++ 					backgroundColor: 'var(--color-info)',
+***************
+*** 134
+- 				onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#2563eb'}
+--- 134 -----
++ 				onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'var(--color-info)'}
+***************
+*** 135
+- 				onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#3b82f6'}
+--- 135 -----
++ 				onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'var(--color-info)'}

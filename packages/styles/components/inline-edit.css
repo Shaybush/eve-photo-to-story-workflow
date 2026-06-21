@@ -1,0 +1,224 @@
+/* Inline Edit Component Styles */
+
+/* Container */
+.inline-edit-container {
+  position: relative;
+  width: 100%;
+}
+
+/* View Mode */
+.inline-edit-view {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  color: var(--color-dark);
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.inline-edit-view:hover {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+}
+
+.inline-edit-view:focus {
+  outline: none;
+  background-color: var(--color-gray-100);
+  border-color: var(--color-primary);
+}
+
+.inline-edit-view.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.inline-edit-view.disabled:hover {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.inline-edit-placeholder {
+  color: var(--color-gray-500);
+  font-style: italic;
+}
+
+/* Edit Mode Container */
+.inline-edit-edit-container {
+  position: relative;
+}
+
+.inline-edit-input-wrapper {
+  position: relative;
+}
+
+/* Input Field */
+.inline-edit-input {
+  width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--color-dark);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  transition: all 0.15s ease;
+  outline: none;
+  min-height: 2.5rem;
+}
+
+.inline-edit-input:focus {
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.inline-edit-input.has-error {
+  border-color: var(--color-danger);
+}
+
+.inline-edit-input.has-error:focus {
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+.inline-edit-input::placeholder {
+  color: var(--color-gray-400);
+}
+
+/* Action Buttons - Absolute bottom right */
+.inline-edit-actions {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  z-index: 10;
+}
+
+.inline-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.inline-edit-btn:hover {
+  border-color: var(--color-gray-400);
+}
+
+.inline-edit-btn-confirm {
+  color: var(--color-gray-600);
+}
+
+.inline-edit-btn-confirm:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.inline-edit-btn-cancel {
+  color: var(--color-gray-600);
+}
+
+.inline-edit-btn-cancel:hover {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-400);
+  color: var(--color-gray-700);
+}
+
+.inline-edit-btn svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Error Message */
+.inline-edit-error {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+  margin-top: var(--spacing-xs);
+}
+
+/* Dark Mode Support */
+.dark .inline-edit-view {
+  color: var(--color-gray-100);
+}
+
+.dark .inline-edit-view:hover {
+  background-color: var(--color-gray-800);
+  border-color: var(--color-gray-700);
+}
+
+.dark .inline-edit-input {
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-100);
+  border-color: var(--color-primary);
+}
+
+.dark .inline-edit-placeholder {
+  color: var(--color-gray-500);
+}
+
+.dark .inline-edit-btn {
+  background-color: var(--color-gray-800);
+  border-color: var(--color-gray-600);
+  color: var(--color-gray-300);
+}
+
+.dark .inline-edit-btn:hover {
+  border-color: var(--color-gray-500);
+}
+
+.dark .inline-edit-btn-confirm:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.dark .inline-edit-btn-cancel:hover {
+  background-color: var(--color-gray-700);
+  border-color: var(--color-gray-500);
+  color: var(--color-gray-200);
+}
+
+/* Size Variants */
+.inline-edit-sm .inline-edit-view,
+.inline-edit-sm .inline-edit-input {
+  font-size: 0.8125rem;
+  min-height: 2rem;
+}
+
+.inline-edit-sm .inline-edit-btn {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.inline-edit-sm .inline-edit-btn svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.inline-edit-lg .inline-edit-view,
+.inline-edit-lg .inline-edit-input {
+  font-size: 1rem;
+  min-height: 3rem;
+}
+
+.inline-edit-lg .inline-edit-btn {
+  width: 2rem;
+  height: 2rem;
+}
+
+.inline-edit-lg .inline-edit-btn svg {
+  width: 1rem;
+  height: 1rem;
+}

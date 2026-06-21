@@ -1,0 +1,248 @@
+/* ============================================
+   Accordion Component Styles
+   Pure CSS - No Tailwind
+   ============================================ */
+
+/* CSS Custom Properties for Customization */
+:root {
+  /* Animation */
+  --accordion-animation-duration: 300ms;
+  --accordion-animation-easing: ease-in-out;
+
+  /* Circle Indicator */
+  --accordion-circle-size: 20px;
+  --accordion-circle-border-width: 2px;
+
+  /* Spacing - with fallbacks */
+  --accordion-header-padding: 16px 24px;
+  --accordion-content-padding: 0 24px 24px 24px;
+  --accordion-gap: 12px;
+}
+
+/* ============================================
+   AccordionGroup Container
+   ============================================ */
+
+.accordion-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.accordion-group > *:not(:last-child) {
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+/* ============================================
+   Accordion Component
+   ============================================ */
+
+.accordion {
+  background-color: var(--surface, #ffffff);
+  width: 100%;
+  position: relative;
+	visibility: visible;
+}
+
+/* Accordion Header (Button) */
+.accordion__header {
+  display: flex;
+  align-items: center;
+  gap: var(--accordion-gap);
+  width: 100%;
+  padding: var(--accordion-header-padding);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--accordion-animation-duration) var(--accordion-animation-easing);
+  position: relative;
+}
+
+.accordion__header:hover:not(:disabled) {
+  background-color: var(--color-gray-50, #f9fafb);
+}
+
+.accordion__header:active:not(:disabled) {
+  background-color: var(--color-gray-100, #f3f4f6);
+}
+
+.accordion__header:disabled {
+  cursor: not-allowed;
+  background-color: var(--color-gray-50, #f9fafb);
+}
+
+.accordion__header:focus-visible {
+  outline: 2px solid var(--color-info, #3b82f6);
+  outline-offset: -2px;
+}
+
+/* Circle Indicator */
+.accordion__circle {
+  width: var(--accordion-circle-size);
+  height: var(--accordion-circle-size);
+  border-radius: 50%;
+  border: var(--accordion-circle-border-width) solid var(--color-gray-300, #d1d5db);
+  flex-shrink: 0;
+  position: relative;
+  transition: all var(--accordion-animation-duration) var(--accordion-animation-easing);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Circle when expanded */
+.accordion--open .accordion__circle {
+  border-color: var(--color-info, #3b82f6);
+  background-color: var(--color-info, #3b82f6);
+}
+
+/* Circle inner dot when expanded */
+.accordion--open .accordion__circle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-white, #ffffff);
+  border-radius: 50%;
+}
+
+/* Circle when disabled */
+.accordion__header:disabled .accordion__circle {
+  border-color: var(--color-gray-300, #d1d5db);
+  background-color: transparent;
+}
+
+/* Custom Icon (if provided instead of circle) */
+.accordion__icon {
+  width: var(--accordion-circle-size);
+  height: var(--accordion-circle-size);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-500, #6b7280);
+  transition: color var(--accordion-animation-duration) var(--accordion-animation-easing);
+}
+
+.accordion--open .accordion__icon {
+  color: var(--color-info, #3b82f6);
+}
+
+.accordion__header:disabled .accordion__icon {
+  color: var(--color-gray-300, #d1d5db);
+}
+
+/* Title Container */
+.accordion__title-container {
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.accordion__title {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 1.4;
+  color: var(--text-primary, #111827);
+  margin: 0;
+  transition: color var(--accordion-animation-duration) var(--accordion-animation-easing);
+}
+
+.accordion__header:disabled .accordion__title {
+  color: var(--color-gray-400, #9ca3af);
+}
+
+/* Status Text */
+.accordion__status {
+  font-size: 14px;
+  font-weight: var(--font-weight-normal, 400);
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: 8px;
+  transition: color var(--accordion-animation-duration) var(--accordion-animation-easing);
+}
+
+.accordion__header:disabled .accordion__status {
+  color: var(--color-gray-300, #d1d5db);
+}
+
+/* Chevron Icon */
+.accordion__chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-gray-500, #6b7280);
+  transition: transform var(--accordion-animation-duration) var(--accordion-animation-easing),
+              color var(--accordion-animation-duration) var(--accordion-animation-easing);
+}
+
+.accordion--open .accordion__chevron {
+  transform: rotate(180deg);
+  color: var(--color-info, #3b82f6);
+}
+
+.accordion__header:disabled .accordion__chevron {
+  color: var(--color-gray-300, #d1d5db);
+}
+
+/* Content Container */
+.accordion__content-wrapper {
+  overflow: hidden;
+  transition: max-height var(--accordion-animation-duration) var(--accordion-animation-easing);
+  max-height: 0;
+}
+
+.accordion--open .accordion__content-wrapper {
+  max-height: 5000px; /* Large enough for most content */
+}
+
+.accordion__content {
+  padding: var(--accordion-content-padding);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 640px) {
+  .accordion__header {
+    padding: 12px var(--spacing-md);
+  }
+
+  .accordion__content {
+    padding: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
+  }
+
+  .accordion__title {
+    font-size: 14px;
+  }
+
+  .accordion__status {
+    font-size: 13px;
+  }
+
+  :root {
+    --accordion-circle-size: 18px;
+    --accordion-gap: 10px;
+  }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+/* Fast animation */
+.accordion--fast {
+  --accordion-animation-duration: 150ms;
+}
+
+/* Slow animation */
+.accordion--slow {
+  --accordion-animation-duration: 500ms;
+}
+
+/* No animation */
+.accordion--no-animation {
+  --accordion-animation-duration: 0ms;
+}

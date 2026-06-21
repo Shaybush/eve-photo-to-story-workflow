@@ -1,0 +1,26 @@
+@tailwind base;
+
+/* Theme variables are now sourced from the default preset.
+ * To use a different theme, replace this import with your own theme file.
+ * See @twosteps/ui/themes for theme utilities and presets.
+ */
+@import '../../ui/src/themes/presets/default.css';
+
+@layer base {
+  /* Dark Mode Support (Optional) */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Uncomment and customize for dark mode */
+      /* --color-gray-50: 218 23% 11%;
+      --color-gray-100: 215 28% 17%;
+      --color-gray-200: 217 19% 27%;
+      --color-gray-300: 215 14% 34%;
+      --color-gray-400: 220 9% 46%;
+      --color-gray-500: 218 11% 65%;
+      --color-gray-600: 214 12% 82%;
+      --color-gray-700: 214 14% 89%;
+      --color-gray-800: 214 15% 95%;
+      --color-gray-900: 210 20% 98%; */
+    }
+  }
+}
